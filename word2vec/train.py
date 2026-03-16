@@ -6,6 +6,8 @@ from functions import generate_negative_pair, generate_negative_prob, generate_p
 from model import SkipGramNS
 
 
+import utils.transport
+import utils.session
 def build_training_pairs(tokens, window_size):
     position_pairs = generate_positive_context(tokens, window_size)
     center_ids = np.asarray([tokens[center_pos] for center_pos, _ in position_pairs], dtype=np.int64)
